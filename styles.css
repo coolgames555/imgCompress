@@ -1,0 +1,42 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 500px;
+  margin: 40px 0 0 20px;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+.box {
+  border: 2px dashed #ccc;
+  padding: 30px;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.control {
+  margin: 20px 0;
+}
+
+button {
+  background: #0070f3;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: none;
+}
+
+#status {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+#quality {
+  width: 100%;
+}
+
+#file-input {
+  display: none;
+}
