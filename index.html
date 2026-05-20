@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local WASM JPEG Compressor</title>
+   <script src="script.js" defer></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; line-height: 1.5; }
+    .box { border: 2px dashed #ccc; padding: 30px; text-align: center; border-radius: 8px; cursor: pointer; }
+    .control { margin: 20px 0; }
+    button { background: #0070f3; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; display: none; }
+    #status { font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>WASM JPEG Compressor (MozJPEG)</h2>
+  <p>Runs 100% locally in your browser using WebAssembly.</p>
+
+  <div class="control">
+    <label for="quality">Compression Quality: <span id="q-val">75</span>%</label><br>
+    <input type="range" id="quality" min="1" max="100" value="75" style="width: 100%;">
+  </div>
+
+  <div class="box" id="dropzone">
+    <p>Click to choose a JPEG image</p>
+    <input type="file" id="file-input" accept="image/jpeg" style="display: none;">
+  </div>
+
+  <div id="status"></div>
+  <button id="download-btn">Download Compressed Image</button>
+
+  <!-- Using type="module" to natively allow ES6 Imports in the browser -->
+  <script type="module">
+   
+  </script>
+</body>
+</html>
