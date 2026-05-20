@@ -44,7 +44,23 @@ button {
   max-width: 100%;
   border: 4px solid #a200ff;
   border-radius: 8px;
-}const imagePreview = document.getElementById('image-preview');
+  display: block;
+}
+
+#image-preview {
+  display: none;
+  max-width: 100%;
+  margin-top: 15px;
+  border-radius: 6px;
+}
+
+#preview-tag {
+  display: none;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
 #file-input {
   display: none;
 }

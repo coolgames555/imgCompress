@@ -6,7 +6,6 @@
   <title>Local WASM JPEG Compressor</title>
   
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" type="module"></script>
 </head>
 <body>
 
@@ -15,20 +14,21 @@
 
   <div class="control">
     <label for="quality">Compression Quality: <span id="q-val">75</span>%</label><br>
-    <input type="range" id="quality" min="1" max="100" value="75" style="width: 100%;">
+    <input type="range" id="quality" min="1" max="100" value="75">
   </div>
 
   <div class="box" id="dropzone">
     <p>Click to choose a JPEG image</p>
-    <input type="file" id="file-input" accept="image/jpeg" style="display: none;">
+    <input type="file" id="file-input" accept="image/jpeg">
   </div>
 
   <div id="status"></div>
   <button id="download-btn">Download Compressed Image</button>
 
+  <p id="preview-tag" style="display: none;"></p>
+  <img class="image-view" id="image-preview" alt="Image compression preview">
 
-    <img class="image-view" id="image-preview" alt="Image compression preview">
-
+  <script src="script.js" type="module"></script>
 
 </body>
 </html>
