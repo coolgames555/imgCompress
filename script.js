@@ -6,6 +6,7 @@ const qualitySlider = document.getElementById('quality');
 const qValDisplay = document.getElementById('q-val');
 const status = document.getElementById('status');
 const downloadBtn = document.getElementById('download-btn');
+const imagePreview = document.getElementById('image-preview');
 
 let downloadUrl = null;
 
@@ -19,19 +20,27 @@ async function handleFile(file) {
   status.textContent = "Processing safely...";
   downloadBtn.style.display = "none";
   
+  // Clean up previous image URL memory leaks
   if (downloadUrl) {
     URL.revokeObjectURL(downloadUrl);
   }
+
+  // Instantly generate a local URL for the raw uploaded file and display it
+  const uploadedImageUrl = URL.createObjectURL(file);
+  imagePreview.src = uploadedImageUrl;
+  imagePreview.style.display = "block";
+  previewTag.style.display = "block";
+  previewTag.textContent = `Viewing Original File: ${file.name}`;
 
   try {
     const start = performance.now();
     const quality = parseInt(qualitySlider.value, 10);
 
-    // 1. Hardware decode via browser thread (Extremely memory efficient)
+    // 1. Hardware decode via native browser engine
     const bitmap = await createImageBitmap(file);
 
-    // 2. Sane Clamping: Prevent multi-gigabyte pixel arrays
-    const MAX_WIDTH = 3840; // Clamp down to 4K resolution max
+    // 2. Bound constraints to safeguard memory heap allocations
+    const MAX_WIDTH = 3840; 
     let targetWidth = bitmap.width;
     let targetHeight = bitmap.height;
 
@@ -40,29 +49,34 @@ async function handleFile(file) {
       targetWidth = MAX_WIDTH;
     }
 
-    // 3. Use an OffscreenCanvas to quickly generate clean ImageData bytes
+    // 3. Render context frame processing
     const canvas = new OffscreenCanvas(targetWidth, targetHeight);
     const ctx = canvas.getContext('2d');
     ctx.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
     
-    // Extract the raw pixel data smoothly
     const imageData = ctx.getImageData(0, 0, targetWidth, targetHeight);
-    
-    // Crucial cleanup: Destroy the bitmap reference immediately to drop RAM usage
-    bitmap.close();
+    bitmap.close(); // Force clean heap before running heavy calculations
 
     status.textContent = "Encoding with MozJPEG WASM...";
 
-    // 4. Run MozJPEG on the perfectly-sized pixel payload
+    // 4. Run native compiled WebAssembly loop optimization
     const compressedBuffer = await encode(imageData, { quality: quality });
 
-    // 5. Package output
+    // 5. Wrap inside structural local download schema
     const compressedBlob = new Blob([compressedBuffer], { type: 'image/jpeg' });
     downloadUrl = URL.createObjectURL(compressedBlob);
 
+    // Clean up the temporary uploaded source file URL from memory
+    URL.revokeObjectURL(uploadedImageUrl);
+
+    // Update the image element to show the final compressed WASM binary
+    imagePreview.src = downloadUrl;
+    previewTag.textContent = `Viewing Compressed Preview (${quality}% Quality)`;
+
     const end = performance.now();
     status.innerHTML = `
-      Done in ${((end - start) / 1000).toFixed(2)}s!<br>
+      <strong>Compression Complete!</strong><br>
+      Time: ${((end - start) / 1000).toFixed(2)}s<br>
       Original: ${(file.size / 1024 / 1024).toFixed(2)} MB<br>
       Compressed: ${(compressedBlob.size / 1024 / 1024).toFixed(2)} MB
     `;
@@ -73,6 +87,13 @@ async function handleFile(file) {
       a.download = `optimized_${file.name}`;
       a.click();
     };
+    downloadBtn.style.display = "block";
+
+  } catch (err) {
+    console.error(err);
+    status.textContent = "Error: System ran out of internal sandbox memory.";
+  }
+}
     downloadBtn.style.display = "block";
 
   } catch (err) {
