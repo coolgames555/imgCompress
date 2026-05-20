@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Local WASM JPEG Compressor</title>
-   <script src="script.js" defer></script>
+  
+  <script src="script.js" type="module"></script>
+  
   <style>
     body { font-family: system-ui, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; line-height: 1.5; }
     .box { border: 2px dashed #ccc; padding: 30px; text-align: center; border-radius: 8px; cursor: pointer; }
@@ -31,9 +33,5 @@
   <div id="status"></div>
   <button id="download-btn">Download Compressed Image</button>
 
-  <!-- Using type="module" to natively allow ES6 Imports in the browser -->
-  <script type="module">
-   
-  </script>
 </body>
 </html>
